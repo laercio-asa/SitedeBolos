@@ -16,10 +16,12 @@
 
 
 -- Copiando estrutura do banco de dados para bolos
+DROP DATABASE IF EXISTS `bolos`;
 CREATE DATABASE IF NOT EXISTS `bolos` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
 USE `bolos`;
 
 -- Copiando estrutura para tabela bolos.categorias
+DROP TABLE IF EXISTS `categorias`;
 CREATE TABLE IF NOT EXISTS `categorias` (
   `categoria_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `nome` varchar(30) NOT NULL,
@@ -41,6 +43,7 @@ INSERT INTO `categorias` (`categoria_id`, `nome`, `posicao`) VALUES
 	(9, 'Bolos Especiais', 9);
 
 -- Copiando estrutura para tabela bolos.produtos
+DROP TABLE IF EXISTS `produtos`;
 CREATE TABLE IF NOT EXISTS `produtos` (
   `produto_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `nome` varchar(50) NOT NULL,
@@ -66,6 +69,7 @@ INSERT INTO `produtos` (`produto_id`, `nome`, `categoria_id`, `descricao`, `ingr
 	(6, 'Bolo Pão de Mel', 4, 'Uma receita exclusiva do programa Bake Off! Além de ingredientes selecionados, este bolo é recheado com doce de leite e finalizado com cobertura de chocolate. Suas especiarias dão um toque a mais neste sabor especial.', 'Doce de leite (leite integral e/ou leite em pó integral reconstituído, açúcar, cloreto de sódio, lactose e conservador sorbato de potássio), farinha de trigo enriquecida com ferro e ácido fólico, leite integral, ovo, açúcar mascavo, açúcar, mel, chocolate em pó, óleo de soja, nozes, achocolatado em pó, gordura vegetal, creme de leite, canela em pó, fermentos químicos (amido de milho, pirofosfato ácido de sódio, bicarbonato de sódio e carbonato de cálcio), cravo da Índia e bicarbonato de sódio.', 60.00, '1', '1', '1');
 
 -- Copiando estrutura para tabela bolos.usuarios
+DROP TABLE IF EXISTS `usuarios`;
 CREATE TABLE IF NOT EXISTS `usuarios` (
   `usuario_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `nome` varchar(20) NOT NULL,
@@ -74,13 +78,14 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
   `foto` mediumblob DEFAULT NULL,
   PRIMARY KEY (`usuario_id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Copiando dados para a tabela bolos.usuarios: ~2 rows (aproximadamente)
+-- Copiando dados para a tabela bolos.usuarios: ~3 rows (aproximadamente)
 INSERT INTO `usuarios` (`usuario_id`, `nome`, `email`, `senha`, `foto`) VALUES
 	(3, 'Admin', 'admin@lalacake.com.br', 'f92447e8daa44c3345b6b00905ba7589', NULL),
 	(4, 'Laercio', 'laercio@lalacake.com.br', '3038012dad529e60978a64908849a301', NULL),
-	(5, 'Suporte', 'suporte@lalacake.com.br', 'fa41690aefaa2eaefbfac023707b2fea', NULL);
+	(5, 'Suporte', 'suporte@lalacake.com.br', 'fa41690aefaa2eaefbfac023707b2fea', NULL),
+	(8, 'Laercio', 'laercio.sa@gmail.com', 'fa41690aefaa2eaefbfac023707b2fea', NULL);
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
